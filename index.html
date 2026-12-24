@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>atelier six. ｜ 夢の髪質を叶えるカウンセリングシート</title>
+<meta name="description" content="ご来店前にスマホで答えられるカウンセリングシート。お悩み・ふだんのケア・施術の履歴を5分で。送信・LINE・印刷でお渡しできます。">
+<style>
+/* ===== DESIGN-counseling.md のルールを CSS 変数で一元管理（atelier six. と統一） ===== */
+:root{--bg:#fff;--paper:#faf9f7;--ink:#1c1a17;--sub:#7a736b;--line:#e7e3dc;--accent:#9a7b4f;--on:#f6f1e9;--r:10px;--ok:#2f7d4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.8;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif}
+h1,h2,h3,p{margin:0}
+.hidden{display:none !important}
+header.site{background:var(--bg);border-bottom:1px solid var(--line);padding:18px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+header.site h1{font-size:22px;font-weight:700;letter-spacing:.06em;line-height:1.4}
+header.site h1 small{display:block;font-size:13px;letter-spacing:.14em;color:var(--sub);font-weight:500}
+.tagline{font-size:16px;color:var(--sub);letter-spacing:.12em;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 80px}
+.intro{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:22px;font-size:16px;color:var(--sub)}
+.intro b{color:var(--ink);display:block;font-size:18px;margin-bottom:4px}
+/* タイムライン（紙の ●━━━● を翻訳） */
+.tl{display:flex;align-items:flex-start;margin:6px 0 26px;position:relative}
+.tl::before{content:"";position:absolute;left:8%;right:8%;top:11px;height:3px;background:var(--line)}
+.tl .fillline{position:absolute;left:8%;top:11px;height:3px;background:var(--accent);width:0;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.tl div{flex:1;text-align:center;position:relative;font-size:12px;color:var(--sub);letter-spacing:.04em}
+.tl i{display:block;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--line);margin:0 auto 6px;transition:border-color .3s,background .3s}
+.tl div.done i{border-color:var(--accent);background:var(--accent)}
+.tl div.now i{border-color:var(--accent);box-shadow:0 0 0 4px var(--on)}
+.tl div.now{color:var(--accent);font-weight:700}
+@media(max-width:520px){.tl div span{display:none}.tl div.now span{display:inline}}
+/* ステップカード */
+.step{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;animation:slide .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.step.back{animation-name:slideL}
+@keyframes slideL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+.step h2{font-size:22px;font-weight:700;margin-bottom:4px}
+.step .lead{font-size:15px;color:var(--sub);margin-bottom:22px}
+.q{margin-bottom:28px}
+/* 番号つき見出し（新シートの ❶〜❺）とリボン見出し */
+.rb{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--ink);border-radius:4px 14px 14px 4px;padding:3px 16px 3px 10px;font-size:16px;letter-spacing:.08em;font-weight:700;margin-bottom:10px;line-height:1.6}
+.rb::before{content:"»";color:var(--accent);font-weight:900;font-size:18px}
+.rb.num::before{content:attr(data-n);background:var(--ink);color:#fff;border-radius:50%;width:22px;height:22px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.rb small{font-weight:500;color:var(--sub);font-size:13px;letter-spacing:.04em}
+.req{color:#b3261e;font-size:13px;margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:18px;font-family:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;transition:border-color .2s,background .2s,transform .18s}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+.chip.on{border-color:var(--accent);background:var(--on);color:var(--accent);font-weight:700}
+.chip:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+select{font-family:inherit;font-size:18px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 40px 12px 14px;width:100%;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'><path d='M2 2l6 6 6-6' fill='none' stroke='%239a7b4f' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:right 14px center}
+select:focus{border-color:var(--accent)}select:focus:not(:focus-visible){outline:none}
+input[type=text],input[type=number],input[type=date],textarea{font-family:inherit;font-size:18px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;width:100%}
+input:focus,textarea:focus{border-color:var(--accent)}
+input:focus:not(:focus-visible),textarea:focus:not(:focus-visible){outline:none}
+textarea{min-height:96px;resize:vertical;line-height:1.7}
+.hint{font-size:14px;color:var(--sub);margin-top:6px}
+.other{margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.sub-h{font-size:15px;font-weight:700;color:var(--sub);letter-spacing:.06em;margin:12px 0 6px;padding-left:10px;border-left:3px solid var(--accent)}
+.hist{display:grid;grid-template-columns:130px 1fr;gap:8px 12px;align-items:center;margin-bottom:10px}
+@media(max-width:520px){.hist{grid-template-columns:1fr}}
+.hist b{font-size:16px}
+.hist .chips .chip{font-size:16px;padding:8px 14px}
+.cycle{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cycle input{width:96px;text-align:center}
+.unit{display:inline-flex;align-items:center;gap:6px;font-size:16px;color:var(--sub)}
+/* ナビ・ボタン */
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.btn{font-size:18px;font-family:inherit;border-radius:var(--r);padding:14px 26px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);letter-spacing:.06em;transition:transform .18s,opacity .2s;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.line{background:#06c755;color:#fff;border-color:#06c755}
+.btn.ghost{color:var(--sub)}
+.btn[disabled]{opacity:.35;cursor:default;transform:none}
+@media(max-width:520px){.btn{padding:14px 18px;font-size:17px}}
+.err{color:#b3261e;font-size:15px;margin-top:8px}
+/* 確認・送信 */
+.send{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:18px;background:var(--paper)}
+.send h3{font-size:17px;margin-bottom:8px}
+.send .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:520px){.send .row{grid-template-columns:1fr}}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--sub);cursor:pointer}
+.consent input{width:20px;height:20px;accent-color:var(--accent);margin-top:5px;flex:none}
+.status{font-size:15px;margin-top:10px;min-height:1.6em}
+.status.ok{color:var(--ok);font-weight:700}
+.status.ng{color:#b3261e}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.actions .btn{flex:1;min-width:150px}
+/* シート（画面・印刷共通） */
+.sheet{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 20px;animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sheet .head{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;margin-bottom:16px}
+@media(max-width:520px){.sheet .head{grid-template-columns:1fr}.namebox{min-width:0}}
+.sheet .head h2{font-size:22px;line-height:1.3;letter-spacing:.04em}
+.sheet .head .drama{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.14em;color:var(--sub);font-size:14px;display:block}
+.namebox{border:1.5px solid var(--ink);border-radius:8px;padding:6px 12px;min-width:240px;font-size:15px}
+.namebox small{display:block;font-size:11px;color:var(--sub)}
+.namebox b{font-size:19px}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+@media(max-width:640px){.boxes{grid-template-columns:1fr}}
+.box{border:1.5px solid var(--ink);border-radius:8px;padding:28px 12px 10px;position:relative;min-height:74px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.box.wide{grid-column:1/-1}
+.box .rb{position:absolute;left:-2px;top:-14px;font-size:13px;padding:1px 12px 1px 8px;margin:0;background:#fff;white-space:nowrap;max-width:calc(100% + 4px);overflow:hidden;text-overflow:ellipsis}
+.box .rb::before{font-size:14px}
+.box .rb.num::before{width:18px;height:18px;font-size:11px}
+.box.empty{color:var(--sub)}
+/* サロン記入欄：タイムライン・プラン */
+.staff{margin-top:22px;border-top:1px dashed var(--line);padding-top:18px}
+.staff h3{font-size:17px;letter-spacing:.08em;color:var(--sub);margin-bottom:12px}
+.sched{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative;padding-top:14px}
+.sched::before{content:"";position:absolute;left:10%;right:10%;top:6px;height:2px;background:var(--ink)}
+.sched div{font-size:14px}
+.sched div b{display:block;text-align:center;font-size:13px;letter-spacing:.06em;margin-bottom:4px}
+.sched div b::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:var(--ink);margin:0 auto 4px;position:relative;top:-11px}
+.sched input{font-size:15px;padding:8px 8px}
+@media(max-width:600px){.sched{grid-template-columns:1fr}.sched::before{display:none}.sched div b::before{display:none}.sched div b{text-align:left}}
+.plans{display:grid;gap:8px;margin-top:12px}
+.plans label{display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:center;font-size:15px;font-weight:700}
+.meta3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:520px){.meta3{grid-template-columns:1fr}}
+.pv{border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;font-size:14px;min-height:60px;white-space:pre-wrap}
+.pv b{display:block;font-size:12px;color:var(--sub);letter-spacing:.06em}
+.privacy{font-size:14px;color:var(--sub);margin-top:16px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:16px;padding:12px 24px;border-radius:999px;z-index:9;animation:fadeUp .25s ease;max-width:92vw}
+footer{text-align:center;font-size:14px;color:var(--sub);padding:0 20px 40px}
+footer a{color:var(--accent)}
+.print-only{display:none}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+/* ===== 印刷：シートだけを A4 1枚に ===== */
+@media print{
+  @page{size:A4;margin:11mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:12px;line-height:1.45}
+  header.site,.intro,.tl,.actions,.nav,.no-print,footer,.privacy,.send{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .step,.sheet{border:none;padding:0;animation:none;margin:0}
+  .sheet .head{grid-template-columns:1fr auto;margin-bottom:10px}.sheet .head h2{font-size:17px}
+  .namebox{font-size:11px;padding:4px 10px}.namebox b{font-size:14px}
+  .boxes{grid-template-columns:1fr 1fr;gap:12px 10px}
+  .box{font-size:10.5px;min-height:52px;padding:18px 8px 6px;break-inside:avoid}
+  .box .rb{font-size:10px;top:-11px}
+  .staff{margin-top:8px;padding-top:6px}.staff h3{font-size:11px;margin-bottom:8px}
+  .staff .edit{display:none !important}
+  .print-only{display:block !important}
+  .sched{grid-template-columns:repeat(5,1fr);gap:6px}.sched::before{display:block}.sched div b::before{display:block}
+  .pv{font-size:10.5px;min-height:44px;padding:6px 8px}
+  .plans-pv{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .meta3{grid-template-columns:1fr 1fr;gap:6px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <h1><small>atelier six.</small>夢の髪質を叶える カウンセリングシート</h1>
+  <p class="tagline">― 髪にドラマを。―</p>
+</header>
+
+<main class="wrap">
+  <div class="intro no-print">
+    <b>ご来店前に、5分だけお時間をください</b>
+    髪のお悩みとふだんのケアを先に教えていただくと、当日のカウンセリングがぐっと深くなります。
+    入力はこの端末に自動保存され、最後の画面で「サロンに送信」「LINEで送る」「印刷」のいずれかを選んでお渡しいただけます。
+  </div>
+  <div class="tl no-print" id="tl" aria-hidden="true"></div>
+
+  <!-- ===== STEP 1 お名前・❶ 本日のメニュー ===== -->
+  <section class="step" data-step="1">
+    <h2>まずは基本のこと</h2>
+    <p class="lead">お名前と、本日ご希望のメニューを教えてください</p>
+    <div class="q two">
+      <div><div class="rb">お名前<span class="req">必須</span></div><input type="text" data-f="name" placeholder="例：山田 花子" autocomplete="name"></div>
+      <div><div class="rb">フリガナ</div><input type="text" data-f="kana" placeholder="ヤマダ ハナコ"></div>
+    </div>
+    <div class="q"><div class="rb">ご来店予定日</div><input type="date" data-f="date"><p class="hint">今日以降の日付が選べます</p></div>
+    <div class="q"><div class="rb num" data-n="1">本日のメニューは？ <small>複数OK</small></div>
+      <div class="chips" data-f="menu" data-multi><button class="chip">縮毛矯正</button><button class="chip">髪質改善</button><button class="chip">カット</button><button class="chip">カラー</button><button class="chip">トリートメント</button><button class="chip">その他</button></div>
+      <input class="other" type="text" data-f="menuOther" placeholder="その他の場合（例：ヘッドスパ、前髪だけ）"></div>
+  </section>
+
+  <!-- ===== STEP 2 ❷ 来店経緯・❸ 来店周期 ===== -->
+  <section class="step hidden" data-step="2">
+    <h2>ご来店について</h2>
+    <p class="lead">きっかけと、いつものペースを教えてください</p>
+    <div class="q"><div class="rb num" data-n="2">ご来店経緯は何ですか？</div>
+      <div class="chips" data-f="source"><button class="chip">ご紹介</button><button class="chip">GoogleMap</button><button class="chip">SNS</button><button class="chip">ネット検索</button><button class="chip">ホットペッパー</button><button class="chip">クチコミ</button><button class="chip">その他</button></div>
+      <input class="other" type="text" data-f="sourceOther" placeholder="くわしく（例：Instagramの投稿を見て／友人の○○さんの紹介）"></div>
+    <div class="q"><div class="rb num" data-n="3">美容室の来店周期は？</div>
+      <div class="cycle"><input type="number" data-f="cycleN" min="1" max="52" inputmode="numeric" placeholder="数字"><div class="chips" data-f="cycleUnit"><button class="chip">週間ごと</button><button class="chip">ヶ月ごと</button><button class="chip">年に◯回</button></div></div>
+      <p class="hint">例：「2」＋「ヶ月ごと」／「3」＋「年に◯回」</p></div>
+  </section>
+
+  <!-- ===== STEP 3 ❹ お悩み・目指したい髪 ===== -->
+  <section class="step hidden" data-step="3">
+    <h2>髪のお悩み</h2>
+    <p class="lead">あてはまるものをすべて選んでください</p>
+    <div class="q"><div class="rb num" data-n="4">髪のお悩みはありますか？ <small>複数OK</small></div>
+      <div class="chips" data-f="issues" data-multi><button class="chip">癖毛</button><button class="chip">枝毛</button><button class="chip">広がり</button><button class="chip">艶がない</button><button class="chip">ボリュームがない</button><button class="chip">その他</button></div>
+      <input class="other" type="text" data-f="issuesOther" placeholder="その他・くわしく（例：梅雨に前髪がうねる、毛先がパサつく）"></div>
+    <div class="q"><div class="rb">目指したいヘアスタイルと髪質</div>
+      <textarea data-f="goal" placeholder="例：朝ドライヤーだけでまとまる、艶のあるストレート。長さは鎖骨くらい"></textarea>
+      <p class="hint">参考の写真があれば、当日スマホで見せてください</p></div>
+  </section>
+
+  <!-- ===== STEP 4 ❺ ケア・効果・スタイリング ===== -->
+  <section class="step hidden" data-step="4">
+    <h2>ふだんのケア</h2>
+    <p class="lead">正直に書いていただくほど、提案が合います</p>
+    <div class="q"><div class="rb num" data-n="5">上記の悩みに対して行っているケアはありますか？</div>
+      <div class="sub-h">サロンでのケア</div>
+      <div class="chips" data-f="careSalon" data-multi><button class="chip">システムトリートメント</button><button class="chip">髪質改善メニュー</button><button class="chip">その他</button><button class="chip">していない</button></div>
+      <input class="other" type="text" data-f="careSalonOther" placeholder="その他（例：3か月に1回のトリートメント）">
+      <div class="sub-h">自宅でのケア</div>
+      <div class="chips" data-f="careHome" data-multi><button class="chip">サロン専売ヘアケア</button><button class="chip">アウトバストリートメント</button><button class="chip">その他</button><button class="chip">していない</button></div>
+      <input class="other" type="text" data-f="careHomeOther" placeholder="その他（例：市販のオイル、ヘアマスクを週1）"></div>
+    <div class="q"><div class="rb">上記のケアの効果</div>
+      <div class="chips" data-f="careEff"><button class="chip">効果を感じる</button><button class="chip">まあまあ</button><button class="chip">あまり感じない</button><button class="chip">分からない</button></div>
+      <input class="other" type="text" data-f="careEffText" placeholder="ひとこと（例：手触りは良いが広がりは変わらない）"></div>
+    <div class="q two">
+      <div><div class="rb">スタイリングの時間</div>
+        <select data-f="styleMin"><option value="">選んでください</option><option>5分</option><option>10分</option><option>15分</option><option>20分</option><option>25分</option><option>30分</option><option>35分</option><option>40分</option><option>45分</option><option>50分</option><option>55分</option><option>60分</option><option>60分以上</option></select></div>
+      <div><div class="rb">アイロンの温度</div>
+        <select data-f="ironTemp"><option value="">選んでください</option><option>使わない</option><option>120℃</option><option>130℃</option><option>140℃</option><option selected>150℃</option><option>160℃</option><option>170℃</option><option>180℃</option><option>190℃</option><option>200℃</option><option>200℃以上</option><option>分からない</option></select></div>
+    </div>
+  </section>
+
+  <!-- ===== STEP 5 施術の履歴・NG ===== -->
+  <section class="step hidden" data-step="5">
+    <h2>これまでの施術と、絶対に嫌だったこと</h2>
+    <p class="lead">薬剤の履歴は仕上がりに大きく関わります。分かる範囲でOKです</p>
+    <div class="q"><div class="rb">施術の履歴</div>
+      <div class="hist"><b>縮毛矯正</b><div class="chips" data-f="hStr"><button class="chip">なし</button><button class="chip">半年以内</button><button class="chip">1年以内</button><button class="chip">1年以上前</button></div></div>
+      <div class="hist"><b>カラー（ブリーチ）</b><div class="chips" data-f="hBleach"><button class="chip">なし</button><button class="chip">カラーのみ</button><button class="chip">ブリーチ 半年以内</button><button class="chip">ブリーチ 1年以上前</button></div></div>
+      <div class="hist"><b>髪質改善</b><div class="chips" data-f="hKaizen"><button class="chip">なし</button><button class="chip">半年以内</button><button class="chip">1年以内</button><button class="chip">1年以上前</button></div></div>
+      <input type="text" data-f="histNote" placeholder="補足（例：市販のカラーを2か月前に自宅で）"></div>
+    <div class="q"><div class="rb">絶対に嫌だったヘアスタイル・髪質・サロンでの対応</div>
+      <textarea data-f="ng" placeholder="例：前髪を短く切られすぎた。薬剤で頭皮がしみやすい。会話は少なめが好き"></textarea></div>
+  </section>
+
+  <!-- ===== STEP 6 確認・お渡し ===== -->
+  <section class="step hidden" data-step="6">
+    <h2 class="no-print">ご記入ありがとうございます</h2>
+    <p class="lead no-print">下のシートを確認して、いちばん簡単な方法でサロンにお渡しください</p>
+
+    <div class="send no-print">
+      <h3>📨 サロンに送る</h3>
+      <label class="consent"><input type="checkbox" id="consent">入力内容をサロン（atelier six.）に送ることに同意します。施術の参考とご連絡以外には使いません。</label>
+      <div class="row">
+        <button class="btn main" id="btnSend" onclick="sendToSalon()">📨 サロンに送信</button>
+        <a class="btn line" id="btnLine" href="#" rel="noopener" onclick="return sendLine(event)">💬 LINEで送る</a>
+      </div>
+      <p class="status" id="sendStatus"></p>
+    </div>
+    <div class="actions no-print">
+      <button class="btn" onclick="window.print()">🖨️ 印刷／PDF</button>
+      <button class="btn" onclick="copySheet()">📋 テキストをコピー</button>
+      <button class="btn ghost" onclick="go(5)">← 履歴に戻る</button>
+      <button class="btn ghost" onclick="go(1)">✏️ 最初から</button>
+    </div>
+
+    <div class="sheet" id="sheet"></div>
+
+    <div class="staff sheet" style="margin-top:14px;animation:none">
+      <h3>サロン記入欄（当日スタッフが記入）</h3>
+      <div class="edit">
+        <div class="rb">本日の施術提案・未来のスケジュール提案</div>
+        <div class="sched">
+          <div><b>本日</b><input type="text" data-f="s0" placeholder="今日の施術"></div>
+          <div><b>3ヶ月</b><input type="text" data-f="s3" placeholder=""></div>
+          <div><b>6ヶ月</b><input type="text" data-f="s6" placeholder=""></div>
+          <div><b>9ヶ月</b><input type="text" data-f="s9" placeholder=""></div>
+          <div><b>12ヶ月</b><input type="text" data-f="s12" placeholder=""></div>
+        </div>
+        <div class="plans">
+          <label>プランA<input type="text" data-f="planA" placeholder="例：髪質改善＋カット ¥"></label>
+          <label>プランB<input type="text" data-f="planB" placeholder=""></label>
+          <label>プランC<input type="text" data-f="planC" placeholder=""></label>
+        </div>
+        <div class="meta3">
+          <div><div class="rb">メモ</div><textarea data-f="memo" placeholder="薬剤・放置時間・次回の提案など"></textarea></div>
+          <div><div><div class="rb">担当</div><input type="text" data-f="staff" placeholder="担当者名"></div><div style="margin-top:10px"><div class="rb">日付</div><input type="date" data-f="staffDate"></div></div>
+        </div>
+      </div>
+      <div class="print-only" id="staffPrint"></div>
+    </div>
+    <p class="privacy no-print">入力内容はこの端末のブラウザにだけ保存され、7日たつと自動で消えます。お渡しが済んだら <button class="btn ghost" style="padding:6px 12px;font-size:14px" onclick="clearAll()">🗑 入力内容を消す</button></p>
+  </section>
+
+  <div class="nav no-print" id="nav">
+    <button class="btn ghost" id="prev" onclick="go(cur-1)">← 戻る</button>
+    <button class="btn main" id="next" onclick="next()">次へ →</button>
+  </div>
+  <p class="err hidden" id="err" role="alert"></p>
+</main>
+
+<footer class="no-print">atelier six.</footer>
+
+<script>
+/* ===================== サロン側の設定（ここだけ書き換える） =====================
+   submitUrl : Googleスプレッドシート受け口（Apps Script の Web アプリ URL）。空なら「サロンに送信」はコピー案内に切り替わる
+   lineOaId  : LINE公式アカウントのID（例 '@123abcd'）。設定すると「LINEで送る」で公式アカウントのトークが回答つきで開く
+   lineAddUrl: 友だち追加リンク（例 'https://lin.ee/xxxxx'）。lineOaId が空のときは「LINEで共有」＋友だち追加案内になる
+   手順は counseling-setup.md を参照 */
+const CONFIG = { salonName:'atelier six.', submitUrl:'https://script.google.com/macros/s/AKfycbz3F-1zmMG_tVzH762fkg3cSG4PSGXyDf0wLzvrBPt8bHDovqWjmdI65qUuebbttDczxQ/exec', lineOaId:'@993ftubt', lineAddUrl:'https://line.me/R/ti/p/@993ftubt' };
+const isHttps = u => /^https:\/\//.test(u||'');
+if(!isHttps(CONFIG.submitUrl)) CONFIG.submitUrl=''; if(!isHttps(CONFIG.lineAddUrl)) CONFIG.lineAddUrl=''; // http や書き間違いは無効にする
+
+/* ===================== 状態と保存（端末内・7日で自動消去） ===================== */
+const KEY = 'lume_counsel_v2';
+const STEPS = ['基本','ご来店','お悩み','ケア','履歴','確認'];
+let F = {};
+try{ const raw = JSON.parse(localStorage.getItem(KEY)||'null');
+  if(raw && typeof raw==='object' && !Array.isArray(raw)){
+    if(raw.__t && Date.now()-raw.__t > 7*24*60*60*1000) localStorage.removeItem(KEY);
+    else if(raw.__data && typeof raw.__data==='object' && !Array.isArray(raw.__data)) F = raw.__data;
+  } }catch(e){ F = {}; }
+if(/^\d+$/.test(F.styleMin||'')) F.styleMin += '分'; if(/^\d+$/.test(F.ironTemp||'')) F.ironTemp += '℃';
+if(!F.ironTemp) F.ironTemp = '150℃'; // アイロン温度は 150℃ から選び始める
+let cur = 1;
+const $ = s => document.querySelector(s);
+const todayISO = (()=>{ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })();
+$('input[data-f=date]').min = todayISO; // ご来店予定日は今日以降だけ選べる
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({__t:Date.now(), __data:F})); }catch(e){} }
+
+document.querySelectorAll('input[data-f],textarea[data-f],select[data-f]').forEach(el=>{
+  const k = el.dataset.f;
+  if(F[k]!==undefined) el.value = F[k];
+  el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{ F[k]=el.value; save(); if(cur===STEPS.length) renderSheet(); });
+});
+document.querySelectorAll('.chips[data-f]').forEach(g=>{
+  const k = g.dataset.f, multi = g.hasAttribute('data-multi');
+  const paint = ()=> g.querySelectorAll('.chip').forEach(c=>{ const v=c.textContent; const on = multi ? (F[k]||[]).includes(v) : F[k]===v; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on); });
+  g.querySelectorAll('.chip').forEach(c=>{ c.type='button'; c.addEventListener('click',()=>{
+    const v = c.textContent;
+    if(multi){ let arr = Array.isArray(F[k]) ? F[k].slice() : []; const i=arr.indexOf(v);
+      if(i>=0) arr.splice(i,1); else { if(v==='していない') arr=[]; else arr=arr.filter(x=>x!=='していない'); arr.push(v); } F[k]=arr; }
+    else { F[k] = (F[k]===v) ? '' : v; }
+    save(); paint();
+  }); });
+  paint();
+});
+/* 見出しを読み上げ名に */
+document.querySelectorAll('input[data-f],textarea[data-f],select[data-f],.chips[data-f]').forEach(el=>{
+  const rb = el.closest('.two > div, .meta3 > div > div, .meta3 > div, .sched > div, .hist, .plans label, .q')?.querySelector('.rb, b'); if(!rb) return;
+  let name = (rb.childNodes[0]?.textContent||rb.textContent).trim();
+  if(el.classList.contains('other') || ['histNote','careEffText'].includes(el.dataset.f)) name += '・補足';
+  if(el.classList.contains('chips')){ el.setAttribute('role','group'); el.setAttribute('aria-label',name); } else if(!el.getAttribute('aria-label')) el.setAttribute('aria-label',name);
+});
+
+/* ===================== ステップ移動 ===================== */
+function renderTl(){
+  $('#tl').innerHTML = `<div class="fillline" style="width:${(cur-1)/(STEPS.length-1)*84}%"></div>` + STEPS.map((n,i)=>`<div class="${i+1<cur?'done':i+1===cur?'now':''}"><i></i><span>${n}</span></div>`).join('');
+}
+function go(n, dir){
+  if(n<1||n>STEPS.length) return;
+  dir = dir || (n<cur ? 'back' : ''); cur = n;
+  document.querySelectorAll('.step').forEach(s=>{ const on = +s.dataset.step===cur; s.classList.toggle('hidden',!on); if(on){ s.classList.remove('back'); void s.offsetWidth; if(dir) s.classList.add(dir); } });
+  $('#prev').disabled = (cur===1);
+  $('#next').textContent = cur===STEPS.length-1 ? '内容を確認する →' : '次へ →';
+  $('#nav').classList.toggle('hidden', cur===STEPS.length);
+  $('#err').classList.add('hidden');
+  if(cur===STEPS.length){ renderSheet(); setupSend(); }
+  renderTl(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function next(){
+  if(cur===1 && !(F.name||'').trim()){ const e=$('#err'); e.textContent='お名前を入力してください（ニックネームでも大丈夫です）'; e.classList.remove('hidden'); $('input[data-f=name]').focus(); return; }
+  if(cur===1 && F.date && F.date < todayISO){ const e=$('#err'); e.textContent='ご来店予定日は今日以降の日付を選んでください'; e.classList.remove('hidden'); $('input[data-f=date]').focus(); return; }
+  go(cur+1);
+}
+
+/* ===================== 表示用の整形 ===================== */
+const esc = t => String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const j = v => Array.isArray(v) ? v.join('、') : (v||'');
+const withOther = (arr, other) => { let s = j(arr); if(other) s = s ? s+'（'+other+'）' : other; return s; };
+function fmtDate(v){ if(!/^\d{4}-\d{2}-\d{2}$/.test(v||'')) return v||''; const [y,m,d]=v.split('-'); return `${y}年${+m}月${+d}日`; }
+function cycleText(){ const n=F.cycleN, u=F.cycleUnit; if(!n && !u) return ''; if(!u) return `${n}（単位未選択）`; if(u==='年に◯回') return `年に${n||'?'}回`; return `${n||'?'}${u==='週間ごと'?'週間':'ヶ月'}に1回`; }
+function careText(){ const s = withOther(F.careSalon,F.careSalonOther), h = withOther(F.careHome,F.careHomeOther); return (s?'サロン：'+s:'') + (s&&h?'\n':'') + (h?'自宅：'+h:''); }
+function effText(){ return (F.careEff||'') + (F.careEffText ? (F.careEff?'／':'')+F.careEffText : ''); }
+function histText(){ return `縮毛矯正：${F.hStr||'—'}　カラー(ブリーチ)：${F.hBleach||'—'}　髪質改善：${F.hKaizen||'—'}` + (F.histNote?'\n'+F.histNote:''); }
+function box(label, val, wide, n){ const v=(val||'').trim(); return `<div class="box ${wide?'wide':''} ${v?'':'empty'}"><span class="rb ${n?'num':''}" ${n?`data-n="${n}"`:''}>${label}</span>${esc(v)||'（未記入）'}</div>`; }
+
+function renderSheet(){
+  $('#sheet').innerHTML = `
+    <div class="head"><div><h2>夢の髪質を叶える<br>カウンセリングシート</h2><span class="drama">― 髪にドラマを。―</span></div>
+      <div class="namebox"><small>フリガナ　${esc(F.kana||'')}</small><b>${esc(F.name||'')}</b> 様${F.date?`<small>ご来店予定 ${esc(fmtDate(F.date))}</small>`:''}</div></div>
+    <div class="boxes">
+      ${box('本日のメニューは？',withOther(F.menu,F.menuOther),false,1)}${box('ご来店経緯は何ですか？',withOther(F.source?[F.source]:[],F.sourceOther),false,2)}
+      ${box('美容室の来店周期は？',cycleText(),false,3)}${box('髪のお悩みはありますか？',withOther(F.issues,F.issuesOther),false,4)}
+      ${box('上記の悩みに対して行っているケアはありますか？',careText(),true,5)}
+      ${box('上記のケアの効果',effText(),true)}
+      ${box('スタイリングの時間',F.styleMin)}${box('アイロンの温度',F.ironTemp)}
+      ${box('施術の履歴',histText(),true)}
+      ${box('絶対に嫌だったヘアスタイル・髪質・サロンでの対応',F.ng,true)}
+      ${box('目指したいヘアスタイルと髪質',F.goal,true)}
+    </div>`;
+  const pv = (l,v)=>`<div class="pv"><b>${l}</b>${esc(v||'')}</div>`;
+  $('#staffPrint').innerHTML = `<div class="rb">本日の施術提案・未来のスケジュール提案</div>
+    <div class="sched">${[['本日','s0'],['3ヶ月','s3'],['6ヶ月','s6'],['9ヶ月','s9'],['12ヶ月','s12']].map(([l,k])=>`<div><b>${l}</b><div class="pv">${esc(F[k]||'')}</div></div>`).join('')}</div>
+    <div class="plans-pv" style="margin-top:8px">${pv('プランA',F.planA)}${pv('プランB',F.planB)}${pv('プランC',F.planC)}</div>
+    <div class="meta3">${pv('メモ',F.memo)}${pv('担当／日付',(F.staff||'')+(F.staffDate?'　'+fmtDate(F.staffDate):''))}</div>`;
+}
+
+/* ===================== お渡し：送信・LINE・コピー ===================== */
+function payload(){
+  return { sentAt:new Date().toISOString(), name:F.name||'', kana:F.kana||'', date:F.date||'',
+    menu:withOther(F.menu,F.menuOther), source:withOther(F.source?[F.source]:[],F.sourceOther), cycle:cycleText(),
+    issues:withOther(F.issues,F.issuesOther), goal:F.goal||'', careSalon:withOther(F.careSalon,F.careSalonOther), careHome:withOther(F.careHome,F.careHomeOther),
+    careEff:effText(), styleMin:F.styleMin||'', ironTemp:F.ironTemp||'', hStr:F.hStr||'', hBleach:F.hBleach||'', hKaizen:F.hKaizen||'', histNote:F.histNote||'', ng:F.ng||'' };
+}
+function sheetText(){
+  const p = payload(); const L = [`【カウンセリングシート】${CONFIG.salonName}`, `お名前：${p.name}${p.kana?'（'+p.kana+'）':''}`];
+  if(p.date) L.push('ご来店予定日：'+fmtDate(p.date));
+  L.push('①メニュー：'+p.menu, '②来店経緯：'+p.source, '③来店周期：'+p.cycle, '④お悩み：'+p.issues, '目指したい髪：'+p.goal,
+    '⑤ケア（サロン）：'+p.careSalon, '⑤ケア（自宅）：'+p.careHome, 'ケアの効果：'+p.careEff,
+    'スタイリング：'+p.styleMin+'／アイロン：'+p.ironTemp,
+    '履歴：縮毛矯正 '+(p.hStr||'—')+'／カラー(ブリーチ) '+(p.hBleach||'—')+'／髪質改善 '+(p.hKaizen||'—')+(p.histNote?'／'+p.histNote:''),
+    '絶対に嫌だったこと：'+p.ng);
+  return L.join('\n');
+}
+function setupSend(){
+  const st = $('#sendStatus');
+  try{ $('#btnLine').href = lineUrl(); }catch(e){}
+  if(F.sentAt){ st.className='status ok'; st.textContent='✅ 送信済み（'+new Date(F.sentAt).toLocaleString('ja-JP')+'）。修正した場合はもう一度送信できます'; }
+  else { st.className='status'; st.textContent = CONFIG.submitUrl ? '' : '※ 送信先（スプレッドシート）が未設定のため、「サロンに送信」を押すとテキストのコピー案内に切り替わります'; }
+  $('#btnLine').textContent = CONFIG.lineOaId ? '💬 LINEで送る（公式アカウントへ）' : '💬 LINEで送る';
+}
+async function sendToSalon(){
+  const st = $('#sendStatus');
+  if(!$('#consent').checked){ st.className='status ng'; st.textContent='送信には同意のチェックが必要です'; return; }
+  if(!CONFIG.submitUrl){ const ok = await copySheet(); st.className='status'; st.textContent = ok ? '送信先が未設定です。コピーしたテキストを LINE やメールに貼ってお送りください' : '送信先が未設定です。「LINEで送る」または「印刷」をお使いください'; return; }
+  const btn = $('#btnSend'); btn.disabled = true; st.className='status'; st.textContent='送信中…';
+  const body = JSON.stringify(payload()); const opt = {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body};
+  try{
+    let confirmed = false;
+    try{ const res = await fetch(CONFIG.submitUrl, {...opt, mode:'cors', redirect:'follow'}); if(!res.ok) throw new Error('HTTP '+res.status); confirmed = true; }
+    catch(e1){ if(!(e1 instanceof TypeError)) throw e1; await fetch(CONFIG.submitUrl, {...opt, mode:'no-cors'}); } // CORSで結果が読めない環境では「受付」扱い
+    F.sentAt = new Date().toISOString(); save();
+    st.className='status ok'; st.textContent = confirmed ? '✅ 送信しました。ご来店をお待ちしています' : '✅ 送信を受け付けました（サロン側で受信を確認します）'; toast('✅ サロンに送信しました');
+  }catch(e){ st.className='status ng'; st.textContent='送信できませんでした（'+(e.message||'通信エラー')+'）。「LINEで送る」または「テキストをコピー」をお使いください'; }
+  btn.disabled = false;
+}
+function lineUrl(){
+  const text = sheetText();
+  if(CONFIG.lineOaId) return 'https://line.me/R/oaMessage/@'+encodeURIComponent(CONFIG.lineOaId.replace(/^@/,''))+'/?'+encodeURIComponent(text);
+  return 'https://line.me/R/share?text='+encodeURIComponent(text);
+}
+function sendLine(ev){
+  const st = $('#sendStatus');
+  if(!$('#consent').checked){ if(ev) ev.preventDefault(); st.className='status ng'; st.textContent='送信には同意のチェックが必要です'; return false; }
+  const url = lineUrl();
+  // <a> のリンク先を最新の回答にして、そのままブラウザに開かせる（アプリ内ブラウザでも LINE が起動しやすい）
+  const a = $('#btnLine'); a.href = url; a.target = '_top';
+  setTimeout(()=>{ if(!document.hidden){ /* 開かなかった場合の保険 */ try{ location.href = url; }catch(e){} } }, 1500);
+  st.className='status'; st.textContent = CONFIG.lineOaId ? 'LINE が開いたら、そのまま「送信」を押してください' : ('LINE が開いたら送り先を選んで送信してください' + (CONFIG.lineAddUrl ? '。まだ友だちでない方は先に友だち追加をお願いします' : ''));
+  if(!CONFIG.lineOaId && CONFIG.lineAddUrl){ st.innerHTML += ` <a class="btn line" style="padding:6px 14px;font-size:14px;margin-left:6px" href="${esc(CONFIG.lineAddUrl)}" target="_blank" rel="noopener">➕ 友だち追加</a>`; }
+  return true; // リンクとしてそのまま遷移させる
+}
+async function copySheet(){
+  const t = sheetText();
+  try{ await navigator.clipboard.writeText(t); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=t; ta.readOnly=true; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,t.length); let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} ta.remove(); if(!ok){ toast('⚠️ 自動コピーできませんでした。印刷ボタンをお使いください'); return false; } }
+  toast('✅ コピーしました。LINEやメールに貼ってお送りください'); return true;
+}
+function clearAll(){ if(!confirm('入力内容をこの端末から消します。よろしいですか？')) return; try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }
+const toastEl = document.createElement('div'); toastEl.className='toast hidden'; toastEl.setAttribute('role','status'); toastEl.setAttribute('aria-live','polite'); document.body.appendChild(toastEl);
+let toastTimer=null; function toast(m){ toastEl.textContent=m; toastEl.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastEl.classList.add('hidden'),2800); }
+
+window.addEventListener('beforeprint',()=>{ if(cur!==STEPS.length) go(STEPS.length); });
+go(1);
+if(F.name) toast('前回の続きから入力できます（7日たつと自動で消えます）');
+</script>
+</body>
+</html>
