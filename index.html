@@ -155,7 +155,6 @@ footer a{color:var(--accent)}
 <body>
 <header class="site">
   <h1><small>atelier six.</small>夢の髪質を叶える カウンセリングシート</h1>
-  <p class="tagline">― 髪にドラマを。―</p>
 </header>
 
 <main class="wrap">
@@ -383,7 +382,7 @@ function box(label, val, wide, n){ const v=(val||'').trim(); return `<div class=
 
 function renderSheet(){
   $('#sheet').innerHTML = `
-    <div class="head"><div><h2>夢の髪質を叶える<br>カウンセリングシート</h2><span class="drama">― 髪にドラマを。―</span></div>
+    <div class="head"><div><h2>夢の髪質を叶える<br>カウンセリングシート</h2></div>
       <div class="namebox"><small>フリガナ　${esc(F.kana||'')}</small><b>${esc(F.name||'')}</b> 様${F.date?`<small>ご来店予定 ${esc(fmtDate(F.date))}</small>`:''}</div></div>
     <div class="boxes">
       ${box('本日のメニューは？',withOther(F.menu,F.menuOther),false,1)}${box('ご来店経緯は何ですか？',withOther(F.source?[F.source]:[],F.sourceOther),false,2)}
